@@ -16,6 +16,7 @@ Central source for shared AGENTS policies of [RevoTale](https://revotale.com).
 - `awesome/<name>.md`: stack-specific or capability-specific enforced utility/library lists.
 - `shared/<rule-name>.md`: reusable cross-stack rulesets referenced by modules.
 - `modules/common/doc.md`: always-loaded baseline module.
+- `modules/backups/doc.md`: conditional encrypted backup and recovery policy for persistent services.
 - `modules/<stack>/doc.md`: stack-specific modules.
 - `skills/<skill-name>/SKILL.md`: operational skills for greenfield init, AGENTS refresh, and guided refactors.
 

@@ -8,6 +8,7 @@ Use this table as the single source of truth for module routing.
 | key | full_name | module_path | load_when |
 | --- | --- | --- | --- |
 | common | Common baseline rules | modules/common/doc.md | always |
+| backups | Encrypted backups and recovery | modules/backups/doc.md | backup configuration or recovery runbooks exist, or the task designs backups for persistent service data |
 | taskfile | Taskfile (go-task) workflows | modules/taskfile/doc.md | always |
 | nodejs | Node.js runtime and pnpm package manager | modules/nodejs/doc.md | `.node-version`, `.nvmrc`, or `pnpm-lock.yaml` exists, or `package.json` declares Node.js or pnpm tooling |
 | typescript | TypeScript | modules/typescript/doc.md | `tsconfig.json`, `tsconfig.*.json`, `*.ts`, or `*.tsx` exist |
