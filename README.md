@@ -18,6 +18,7 @@ Central source for shared AGENTS policies of [RevoTale](https://revotale.com).
 - `modules/common/doc.md`: always-loaded baseline module.
 - `modules/backups/doc.md`: conditional encrypted backup and recovery policy for persistent services.
 - `modules/<stack>/doc.md`: stack-specific modules.
+- [Docker Compose examples](examples/compose/index.md) include the preferred imgproxy configurations for Dev Containers.
 - `skills/<skill-name>/SKILL.md`: operational skills for greenfield init, AGENTS refresh, and guided refactors.
 
 ## Nested AGENTS.md
