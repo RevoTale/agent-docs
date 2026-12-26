@@ -24,5 +24,4 @@ This module defines the default Node.js runtime and pnpm package-management rule
 - MUST NOT migrate a working project from another runtime or package manager unless migration is explicitly in scope.
 
 # Working Agreements
-- MUST follow root interaction protocol from [../../AGENTS.md](../../AGENTS.md) before finalizing policy changes.
 - MUST request explicit `Accept` before selecting a non-Node.js runtime or non-pnpm package manager for a new JavaScript-family project.

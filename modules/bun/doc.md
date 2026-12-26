@@ -23,5 +23,4 @@ This module defines baseline engineering rules for Bun-based repositories and ap
 - MUST orchestrate Bun commands through Taskfile tasks in local and CI workflows.
 
 # Working Agreements
-- MUST follow root interaction protocol from [../../AGENTS.md](../../AGENTS.md) before finalizing policy changes.
 - MUST ask for explicit `Accept` before migrating an existing Bun repository to another runtime or package manager.

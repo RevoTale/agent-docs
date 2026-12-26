@@ -46,5 +46,4 @@ tasks:
 ```
 
 # Working Agreements
-- MUST follow root interaction protocol from [../../AGENTS.md](../../AGENTS.md) before finalizing policy changes.
 - MUST ask for explicit `Accept` before approving deviations from standard task interface names.

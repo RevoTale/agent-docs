@@ -12,7 +12,7 @@ Use this workflow when the goal is to align an existing project with `agent-docs
 - Start with an architecture interview and repository audit.
 - Show the target architecture and phased plan before any writes.
 - Wait for explicit `Accept` on the target architecture and plan before mutating files.
-- Use current `agent-docs` files as source of truth, not memory.
+- Use the project's committed selection. Change its revision only as part of an agreed update.
 - Preserve behavior unless the user permits breaking changes.
 - Keep edits incremental with clear checkpoints.
 - End with an explicit compliance report.
@@ -25,7 +25,7 @@ Use this workflow when the goal is to align an existing project with `agent-docs
 - If the repository intent is already documented, confirm it instead of re-asking everything.
 
 2. Load the current `agent-docs` source of truth.
-- Resolve `doc.md` first, then `awesome/index.md`.
+- Read `doc.md` and `awesome/index.md` at the pinned commit of `RevoTale/agent-docs`, or a reviewed commit for first adoption or an agreed update.
 - Detect app and service boundaries such as `frontend/`, `backend/`, `apps/*`, `services/*`, `packages/*`, or equivalent user-declared subprojects.
 - Load always-on modules, matched stack modules, and matching awesome files for the root and each subtree.
 - Use repository signals and interview answers together to choose the target architecture for each subtree.
@@ -40,15 +40,12 @@ Use this workflow when the goal is to align an existing project with `agent-docs
 - Summarize selected modules, awesome capabilities, and required library or tooling changes for the root and each nested subproject.
 - Explain where nested `AGENTS.md` files are required and how nearest-file precedence applies to each subtree.
 - Output an ordered phase plan with goals, impacted files, risks, validations, and rollback notes for risky steps.
-- Cover at minimum: structure, task runner/tasks, linting/formatting, code-style normalization, dependency alignment, and root plus nested `AGENTS.md` updates.
+- Limit each phase to the agreed migration. List unrelated gaps separately.
 - Ask for explicit `Accept` before editing.
 
 5. Execute by phase.
-- Refactor structure to the approved policy-aligned layout and naming.
-- Refactor automation and tasking to match expected workflow patterns.
-- Refactor lint, format, and dependency setup to the approved stack and capability choices.
-- Refactor code style and architecture incrementally per subtree while preserving approved behavior.
-- Update root and nested `AGENTS.md` files and developer documentation so commands and rules remain accurate.
+- Implement only the changes approved for this phase. Preserve behavior outside its scope.
+- Follow “Project snapshot” in `doc.md` for any selection changes. Keep local links in root and nested `AGENTS.md` files and project commands aligned with each completed phase.
 
 6. Verify `agent-docs` compliance.
 - Build a rule-by-rule checklist from the loaded modules and awesome files for the root and each subtree.
