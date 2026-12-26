@@ -16,12 +16,6 @@ services:
     image: ghcr.io/imgproxy/imgproxy:v3.30.1@sha256:3b709e4a0e5e8e0e959b556b7031229202b4b8e7e7d955c517ea7abed68ee34d
     environment:
       IMGPROXY_ALLOWED_SOURCES: http://devcontainer:3000/,http://rustfs:9000/
-      IMGPROXY_ALLOW_LOOPBACK_SOURCE_ADDRESSES: "false"
-      IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES: "true"
-      IMGPROXY_DOWNLOAD_TIMEOUT: "5"
-      IMGPROXY_READ_REQUEST_TIMEOUT: "10"
-      IMGPROXY_TIMEOUT: "10"
-      IMGPROXY_KEEP_ALIVE_TIMEOUT: "10"
       IMGPROXY_LOG_LEVEL: warn
       IMGPROXY_AUTO_WEBP: "true"
       IMGPROXY_USE_ETAG: "true"
@@ -49,15 +43,11 @@ services:
     image: ghcr.io/imgproxy/imgproxy:v4.0.5@sha256:ecc8ac5d3350a96a6c0fdd431b785736bc0a1369c505037020b99490de752693
     environment:
       IMGPROXY_ALLOWED_SOURCES: http://devcontainer:8081/,http://cms:3000/,http://rustfs:9000/
-      IMGPROXY_ALLOW_LOOPBACK_SOURCE_ADDRESSES: "false"
-      IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES: "true"
-      IMGPROXY_DOWNLOAD_TIMEOUT: "5"
       IMGPROXY_READ_REQUEST_TIMEOUT: "5"
       IMGPROXY_TIMEOUT: "5"
       IMGPROXY_KEEP_ALIVE_TIMEOUT: "5"
       IMGPROXY_LOG_LEVEL: warn
       IMGPROXY_AUTO_WEBP: "true"
-      IMGPROXY_ETAG_ENABLED: "true"
       IMGPROXY_AUTO_AVIF: "true"
       IMGPROXY_PREFERRED_FORMATS: webp,jpeg,gif
     networks:
@@ -75,15 +65,11 @@ services:
     image: ghcr.io/imgproxy/imgproxy:v4.0.5@sha256:ecc8ac5d3350a96a6c0fdd431b785736bc0a1369c505037020b99490de752693
     environment:
       IMGPROXY_ALLOWED_SOURCES: http://devcontainer:8080/,http://cms:3000/,http://rustfs:9000/
-      IMGPROXY_ALLOW_LOOPBACK_SOURCE_ADDRESSES: "false"
-      IMGPROXY_ALLOW_PRIVATE_SOURCE_ADDRESSES: "true"
-      IMGPROXY_DOWNLOAD_TIMEOUT: "5"
       IMGPROXY_READ_REQUEST_TIMEOUT: "5"
       IMGPROXY_TIMEOUT: "5"
       IMGPROXY_KEEP_ALIVE_TIMEOUT: "5"
       IMGPROXY_LOG_LEVEL: warn
       IMGPROXY_AUTO_WEBP: "true"
-      IMGPROXY_ETAG_ENABLED: "true"
       IMGPROXY_AUTO_AVIF: "true"
       IMGPROXY_PREFERRED_FORMATS: webp,jpeg,gif
     networks:
