@@ -91,6 +91,5 @@ For deeper templ syntax and behavior details, see `https://templ.guide/llms.md`.
   Example: [../../examples/templ/structured-json.md](../../examples/templ/structured-json.md)
 
 # Working Agreements
-- MUST follow root interaction protocol from [../../AGENTS.md](../../AGENTS.md) before finalizing policy changes.
 - MUST ask whether a selector is local component styling or a shared cross-component contract when that ownership is ambiguous.
 - MUST ask whether `ctx` usage is intentional when the same data could be passed explicitly as component parameters.

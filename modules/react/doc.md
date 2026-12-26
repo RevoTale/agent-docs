@@ -8,13 +8,13 @@ This module defines baseline engineering rules for React repositories and applic
   package.json
   src/
   biome.json|biome.jsonc
-  pnpm-lock.yaml
+  pnpm-lock.yaml|bun.lock|bun.lockb
 ```
 
 # Strict rules
 - MUST read enforced utility/library choices from [../../awesome/react.md](../../awesome/react.md) before introducing, replacing, or removing React libraries.
 - MUST enforce `required` entries from [../../awesome/react.md](../../awesome/react.md) for matching capabilities.
-- MUST apply the Node.js and pnpm defaults from [../nodejs/doc.md](../nodejs/doc.md) unless a more specific runtime module applies.
+- MUST follow the selected runtime module. Node.js and pnpm are the defaults unless a more specific runtime applies.
 - MUST reuse shared baseline rules: [../../shared/js-biome-core.md](../../shared/js-biome-core.md).
 - MUST reuse shared conventions: [../../shared/biome-conventions.md](../../shared/biome-conventions.md).
 - MUST avoid plain `.js` files and use `.ts` / `.tsx` instead, including configs when possible.
@@ -27,5 +27,4 @@ This module defines baseline engineering rules for React repositories and applic
 - SHOULD colocate component-specific helpers with their component when helpers are not shared.
 
 # Working Agreements
-- MUST follow root interaction protocol from [../../AGENTS.md](../../AGENTS.md) before finalizing policy changes.
 - MUST present options and require `Accept` when changing component architecture conventions.

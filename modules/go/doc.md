@@ -62,5 +62,4 @@ func (o *Order) Cancel(ctx context.Context) error {
 Keep repositories, mailers, and API clients in application services; keep the entity focused on its own state.
 
 # Working Agreements
-- MUST follow root interaction protocol from [../../AGENTS.md](../../AGENTS.md) before finalizing policy changes.
 - MUST ask user to choose test/lint scope when scope is ambiguous (`all packages` vs `subset`).

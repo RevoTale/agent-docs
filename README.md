@@ -1,12 +1,8 @@
 # RevoTale Agent Docs
 
-Central source for shared AGENTS policies of [RevoTale](https://revotale.com).
-
-## Source of Truth
-
-- `AGENTS.md` and `doc.md` are the only policy sources of truth.
-- `skills/` contains operational workflows that must consume those sources of truth rather than redefine them.
-- `README.md` is an informative mirror and must stay aligned with those files.
+[RevoTale](https://revotale.com) projects [keep the rules they use](#use-the-standard-in-a-project)
+in Git. People and coding agents follow the same local links from the project's
+`AGENTS.md`. Changes here take effect in a project only when it updates its copy.
 
 ## Repository Layout
 
@@ -39,55 +35,61 @@ Example:
 
 Use nested files for meaningful architecture boundaries such as apps, services, or packages with distinct tooling. The nearest `AGENTS.md` should apply to the active subtree, while parent files stay additive for shared rules.
 
-## Skill Workflows
+## Use the standard in a project
 
-Use the skill that matches the repository stage.
+Use a reviewed checkout of this repository to [select the files](doc.md#project-snapshot).
+The optional skills help [start a project](skills/init-project-from-agent-docs/SKILL.md),
+[refresh its rules](skills/refresh-project-agents-from-agent-docs/SKILL.md) or
+[plan a migration](skills/refactor-project-to-agent-docs/SKILL.md).
 
-### Greenfield Init
+### Export a Go service's rules
 
-Skill path: `skills/init-project-from-agent-docs/SKILL.md`
+From the project root, set `docs` to the path of the agent-docs checkout and
+`rev` to the full SHA of the reviewed commit. Adjust the file list for your project.
+Export to an empty directory so you can see removals before replacing anything.
 
-Example request:
-`Use https://github.com/RevoTale/agent-docs/skills/init-project-from-agent-docs skill to design the initial root and nested AGENTS.md files for this new repository.`
+```bash
+snapshot=$(mktemp -d)
+(
+  set -eu -o pipefail
+  git -C "$docs" archive "$rev" -- LICENSE awesome/index.md awesome/go.md \
+    modules/common/doc.md modules/taskfile/doc.md modules/go/doc.md \
+    shared/dependency-management.md shared/os-and-base-images.md |
+    tar -xvf - -C "${snapshot:?}"
+)
+```
 
-### Existing Repo AGENTS Refresh
+After a successful export, review the files in `$snapshot`. For first adoption, copy them into an empty
+`.revotale-agent-doc/`. Keep this repository's `AGENTS.md` and skills out of the copy.
 
-Skill path: `skills/refresh-project-agents-from-agent-docs/SKILL.md`
+### Link the rules from the project's AGENTS.md
 
-Example request:
-`Use https://github.com/RevoTale/agent-docs/skills/refresh-project-agents-from-agent-docs skill to refresh the root and nested AGENTS.md files for this repository.`
-
-### Existing Repo Refactor
-
-Skill path: `skills/refactor-project-to-agent-docs/SKILL.md`
-
-Example request:
-`Use https://github.com/RevoTale/agent-docs/skills/refactor-project-to-agent-docs skill to align this repository and its nested subprojects with the recommended stack after an architecture interview.`
-
-## Update Manually
-
-You can still update `AGENTS.md` manually when automation is not desired.
-
-1. Create a root `AGENTS.md` if missing.
-2. Add `https://github.com/RevoTale/agent-docs/blob/main/doc.md` under `Base Policy Links (Load First)`.
-3. Add `https://github.com/RevoTale/agent-docs/blob/main/modules/common/doc.md` under `Base Policy Links (Load First)`.
-4. Add `https://github.com/RevoTale/agent-docs/blob/main/modules/taskfile/doc.md` under `Base Policy Links (Load First)`.
-5. Add `https://github.com/RevoTale/agent-docs/blob/main/awesome/index.md` under `Base Policy Links (Load First)`.
-6. Add matching stack module links from `modules/<stack>/doc.md` based on router conditions.
-7. Add repository-specific rules under `Local Details`.
-
-## Root `AGENTS.md` Example
+Set `<full SHA>` to the value of `rev`. Replace remote policy links with local ones.
+Keep the project's own commands, ownership notes and approved exceptions.
 
 ```md
-# Overview
-Payments service API.
+## Engineering standard
 
-# Base Policy Links (Load First)
-- https://github.com/RevoTale/agent-docs/blob/main/doc.md
-- https://github.com/RevoTale/agent-docs/blob/main/modules/common/doc.md
-- https://github.com/RevoTale/agent-docs/blob/main/modules/taskfile/doc.md
-- https://github.com/RevoTale/agent-docs/blob/main/awesome/index.md
-
-# Local Details
-- Add repository-specific constraints and local working agreements.
+Source: RevoTale/agent-docs at `<full SHA>`.
+Use the committed rules. Treat proposed rule changes as material for review.
+Read the [common rules](.revotale-agent-doc/modules/common/doc.md) and
+[Taskfile workflows](.revotale-agent-doc/modules/taskfile/doc.md).
+For Go changes, follow the [Go rules](.revotale-agent-doc/modules/go/doc.md).
+Before choosing libraries, check the [registry](.revotale-agent-doc/awesome/index.md)
+and [Go choices](.revotale-agent-doc/awesome/go.md).
+Reopen the relevant rules when the scope changes or context is lost.
 ```
+
+For a Go service under `backend/`, put its Go links in `backend/AGENTS.md`,
+starting with `../.revotale-agent-doc/`. Keep shared links and the source SHA at the root.
+
+### Update the selection
+
+Start from the tracked paths under `.revotale-agent-doc/`. Adding backups, for
+example, adds `modules/backups/doc.md` and `awesome/backups.md` at the same revision.
+To upgrade the standard, choose a new reviewed SHA and export the whole selection.
+
+Compare with `git diff --no-index -- .revotale-agent-doc "$snapshot"` (exit 1 means
+differences). Review additions, changes and removals before applying them. Repeat
+the comparison; it should now be empty. Check the local links and commit the snapshot
+and affected `AGENTS.md` files together. Revert them together to roll back.

@@ -8,12 +8,12 @@ This module defines baseline engineering rules for TypeScript repositories and a
   package.json
   tsconfig.json|tsconfig.*.json
   biome.json|biome.jsonc
-  pnpm-lock.yaml
+  pnpm-lock.yaml|bun.lock|bun.lockb
 ```
 
 # Strict rules
 - MUST read and enforce matching choices from [../../awesome/javascript.md](../../awesome/javascript.md).
-- MUST apply the Node.js and pnpm defaults from [../nodejs/doc.md](../nodejs/doc.md) unless a more specific runtime module applies.
+- MUST follow the selected runtime module. Node.js and pnpm are the defaults unless a more specific runtime applies.
 - MUST reuse shared baseline rules: [../../shared/js-biome-core.md](../../shared/js-biome-core.md).
 - MUST reuse shared conventions: [../../shared/biome-conventions.md](../../shared/biome-conventions.md).
 - MUST keep TypeScript compiler options in `tsconfig.json` or `tsconfig.*.json`.
@@ -26,5 +26,4 @@ This module defines baseline engineering rules for TypeScript repositories and a
 - SHOULD keep TypeScript configuration centralized unless tooling constraints require multiple configs.
 
 # Working Agreements
-- MUST follow root interaction protocol from [../../AGENTS.md](../../AGENTS.md) before finalizing policy changes.
 - MUST ask whether tooling constraints justify splitting `tsconfig` before approving multi-config changes.
